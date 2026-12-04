@@ -1,6 +1,6 @@
 // Offline support: everything is cached on first visit, then served from the cache and
 // refreshed in the background (so an update shows up the second time the app is opened).
-const CACHE = 'popi-v2';
+const CACHE = 'popi-141e5719';
 
 const SHELL = [
   './',
