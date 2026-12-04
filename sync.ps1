@@ -11,7 +11,9 @@ if (-not (Test-Path $src)) { throw "Sounds folder not found: $src" }
 New-Item -ItemType Directory -Force $dst | Out-Null
 Get-ChildItem $dst -File | Remove-Item
 
-$files = @(Get-ChildItem $src -File | Where-Object { $_.Extension -in '.mp3', '.wav' } | Sort-Object Name)
+# Natural order (M2 before M10): pad every run of digits to 10 digits for the sort key only.
+$naturalKey = { [regex]::Replace($_.Name, '\d+', { param($m) $m.Value.PadLeft(10, '0') }) }
+$files = @(Get-ChildItem $src -File | Where-Object { $_.Extension -in '.mp3', '.wav' } | Sort-Object $naturalKey)
 $files | Copy-Item -Destination $dst
 
 $json = ConvertTo-Json -InputObject @($files | ForEach-Object { $_.Name })
